@@ -8,8 +8,9 @@ B.Tech Computer Science (Data Science) graduate, 2026. Open to Software Engineer
 ## Topics covered
 | Date       | Topic |
 |------      |-------|
-| 2026-11-26 | SELECT, FROM, WHERE with AND, OR, NOT |
-| 2026-11-28 | ORDER BY (ASC, DESC, multiple columns, LIMIT) | 
+| 2026-11-26 | WHERE with AND, OR, NOT |
+| 2026-11-28 | ORDER BY    | 
+| 2026-12-02 | SELECT      |
 
 ## Upcoming
 - ORDER BY, LIMIT
