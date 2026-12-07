@@ -1,58 +1,168 @@
--- Day 1: WHERE with AND, OR, NOT
--- Practice table: students
+==================== SQL DAY 02: WHERE CLAUSE ====================
+ Date: 07 Dec 2026
 
-DROP TABLE IF EXISTS students;
+ WHERE: Used to filter records based on specified conditions.
+Concepts:
+Comparison operators: =, !=, >, <, >=, <=
+Logical operators: AND, OR, NOT, BETWEEN, NOT BETWEEN, IN, IS NULL
 
-CREATE TABLE students (
-    id INTEGER PRIMARY KEY,
+
+==================== CREATE TABLE: EMPLOYEES ====================
+
+CREATE TABLE employees (
+    id INT PRIMARY KEY,
     name VARCHAR(50),
-    department VARCHAR(20),
-    city VARCHAR(30),
-    age INT,
-    cgpa DECIMAL(3,1)
+    salary INT,
+    city VARCHAR(50),
+    hire_date DATE,
+    dept_id INT
 );
 
-INSERT INTO students (id, name, department, city, age, cgpa) VALUES
-(1,  'Ananya',  'CSE',  'Hyderabad', 21, 9.1),
-(2,  'Rahul',   'IT',   'Chennai',   22, 7.8),
-(3,  'Priya',   'CSE',  'Bengaluru', 21, 8.6),
-(4,  'Kiran',   'ECE',  'Hyderabad', 23, 7.2),
-(5,  'Sneha',   'IT',   'Hyderabad', 22, 8.9),
-(6,  'Arjun',   'Mech', 'Pune',      24, 6.9),
-(7,  'Divya',   'CSE',  'Chennai',   21, 9.4),
-(8,  'Varun',   'ECE',  'Bengaluru', 22, 8.1),
-(9,  'Meghana', 'IT',   'Pune',      21, 8.3),
-(10, 'Rohit',   'CSE',  'Hyderabad', 23, 7.6),
-(11, 'Lakshmi', 'Mech', 'Chennai',   22, 7.9),
-(12, 'Teja',    'ECE',  'Hyderabad', 21, 8.7);
 
--- Query 1: students with CGPA above 8
-SELECT * FROM students WHERE cgpa > 8;
+==================== INSERT VALUES ====================
 
--- Query 2: students from the CSE department
-SELECT * FROM students WHERE department = 'CSE';
+INSERT INTO employees VALUES
+(1, 'Anu', 45000, 'Hyderabad', '2025-06-10', 1),
+(2, 'Rahul', 70000, 'Mumbai', '2023-08-12', 1),
+(3, 'Priya', 80000, 'Bangalore', '2025-03-15', 2),
+(4, 'Ravi', 90000, 'Chennai', '2024-05-20', 3),
+(5, 'Raju', 30000, 'Delhi', '2025-01-10', 1);
 
--- Query 3: students from Pune
-SELECT * FROM students WHERE city = 'Pune';
 
--- Query 4 (AND): students from Hyderabad with CGPA of 8 or more
-SELECT * FROM students WHERE city = 'Hyderabad' AND cgpa >= 8;
+==================== CREATE TABLE: PRODUCTS ====================
 
--- Query 5 (OR): students from CSE or IT
-SELECT * FROM students WHERE department = 'CSE' OR department = 'IT';
+CREATE TABLE products (
+    id INT PRIMARY KEY,
+    category VARCHAR(50),
+    price INT,
+    deliver VARCHAR(50)
+);
 
--- Query 6 (NOT): students who are not from Hyderabad
-SELECT * FROM students WHERE NOT city = 'Hyderabad';
 
--- Query 7 (AND): students aged 21 or 22
-SELECT * FROM students WHERE age >= 21 AND age <= 22;
+==================== INSERT VALUES ====================
 
--- Query 8 (AND + OR with brackets): CSE or IT students with CGPA above 8.5
-SELECT * FROM students
-WHERE (department = 'CSE' OR department = 'IT') AND cgpa > 8.5;
+INSERT INTO products VALUES
+(1, 'Clothes', 400, 'cancelled'),
+(2, 'Earphones', 300, 'delivered'),
+(3, 'Charger', 700, 'cancelled'),
+(4, 'Speaker', 2000, 'delivered'),
+(5, 'Watch', 4000, 'pending'),
+(6, 'Mobile', 6000, 'delivered');
 
--- Query 9 (NOT + AND): students from Chennai who are not in Mech
-SELECT * FROM students WHERE NOT department = 'Mech' AND city = 'Chennai';
 
--- Query 10 (OR): students with CGPA below 7.5 or age 24 and above
-SELECT * FROM students WHERE cgpa < 7.5 OR age >= 24;
+==================== 1. SALARY ABOVE 60000 ====================
+
+Real-time: HR identifies employees earning above 60000.
+
+SELECT name, salary
+FROM employees
+WHERE salary > 60000;
+
+Output: Rahul, Priya, Ravi
+
+
+ ==================== 2. CUSTOMERS FROM HYDERABAD ====================
+ Real-time: Filter users eligible for Hyderabad-specific offers.
+ Using employees as sample user data.
+
+SELECT name, city
+FROM employees
+WHERE city = 'Hyderabad';
+
+Output: Anu
+
+
+==================== 3. DELIVERED ORDERS ====================
+
+ Real-time: Amazon displays successfully delivered products.
+
+SELECT *
+FROM products
+WHERE deliver = 'delivered';
+
+Output: Earphones, Speaker, Mobile
+
+
+ ==================== 4. PRODUCTS UNDER 1000 ====================
+
+Real-time: Flipkart applies a price filter under Rs.1000.
+
+SELECT category, price
+FROM products
+WHERE price < 1000;
+
+Output: Clothes, Earphones, Charger
+
+==================== 5. SALARY BETWEEN 40000 AND 80000 ====================
+
+Real-time: HR filters employees within a salary range.
+
+SELECT name, salary
+FROM employees
+WHERE salary BETWEEN 40000 AND 80000;
+
+Output: Anu, Rahul, Priya
+BETWEEN includes both boundary values.
+
+
+==================== 6. CITY IN A LIST OF THREE ====================
+
+Real-time: Zomato launches offers in three cities.
+
+SELECT name, city
+FROM employees
+WHERE city IN ('Hyderabad', 'Bangalore', 'Chennai');
+
+Output: Anu, Priya, Ravi
+
+
+==================== 7. HIRING DATE AND DEPARTMENT ====================
+
+Real-time: An IT company identifies recently hired
+department 1 employees for training.
+
+SELECT name, hire_date, dept_id
+FROM employees
+WHERE hire_date > '2024-01-01'
+AND dept_id = 1;
+
+Output: Anu, Raju
+
+
+==================== 8. ORDERS NOT CANCELLED ====================
+
+Real-time: Swiggy displays all non-cancelled orders.
+
+SELECT *
+FROM products
+WHERE deliver != 'cancelled';
+
+Output: Earphones, Speaker, Watch, Mobile
+
+
+==================== 9. COMBINE AND AND OR ====================
+
+Real-time: A company provides bonuses to employees
+in department 1 or 2 earning between 60000 and 100000.
+
+Query:
+
+SELECT name, salary
+FROM employees
+WHERE (dept_id = 1 OR dept_id = 2)
+AND salary BETWEEN 60000 AND 100000;
+
+Output: Rahul, Priya
+
+
+==================== 10. PRODUCTS OUTSIDE TWO PRICE RANGES ====================
+
+Real-time: Amazon identifies products outside
+two promotional price ranges.
+
+SELECT category, price
+FROM products
+WHERE price NOT BETWEEN 500 AND 1000
+AND price NOT BETWEEN 3000 AND 5000;
+
+Output: Clothes, Earphones, Speaker, Mobile
