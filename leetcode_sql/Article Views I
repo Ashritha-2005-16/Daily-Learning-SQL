@@ -1,0 +1,78 @@
+-- LeetCode 1148: Article Views I
+-- Difficulty: Easy
+-- Date: 07 Dec 2026
+
+-- Table: Views
+-- article_id (int), author_id (int),
+-- viewer_id (int), view_date (date)
+
+-- Task: Find authors who viewed at least one of their own articles.
+-- Return unique author IDs in ascending order.
+
+
+-- ==================== REAL-TIME EXAMPLE: YouTube ====================
+
+-- Story: A content creator uploads a video on YouTube
+-- and watches their own video multiple times.
+-- We need to identify creators who watched their own videos
+-- and display each creator's ID only once.
+-- WHERE identifies self-views.
+-- DISTINCT removes duplicate creator IDs.
+
+
+-- ==================== CREATE TABLE ====================
+
+CREATE TABLE video_views (
+    video_id    INT,
+    creator_id  INT,
+    viewer_id   INT,
+    view_date   DATE
+);
+
+
+-- ==================== INSERT VALUES ====================
+
+INSERT INTO video_views VALUES
+(101, 3, 3, '2026-12-07'),
+(102, 2, 5, '2026-12-07'),
+(103, 1, 1, '2026-12-07'),
+(101, 3, 3, '2026-12-07'),
+(101, 3, 3, '2026-12-07');
+
+
+-- ==================== SQL QUERY ====================
+
+-- Step 1: Select unique creator IDs and rename as id
+SELECT DISTINCT creator_id AS id
+
+-- Step 2: Access the video_views table
+FROM video_views
+
+-- Step 3: Identify creators watching their own videos
+WHERE creator_id = viewer_id
+
+-- Step 4: Sort IDs in ascending order
+ORDER BY id ASC;
+
+
+-- ==================== OUTPUT ====================
+
+-- | id |
+-- | 1  |
+-- | 3  |
+
+
+-- ==================== EXECUTION FLOW ====================
+
+-- WHERE    : 3, 1, 3, 3
+-- DISTINCT : 3, 1
+-- ORDER BY : 1, 3
+
+
+-- ==================== LEETCODE SOLUTION ====================
+
+SELECT DISTINCT author_id AS id
+FROM Views
+WHERE author_id = viewer_id
+ORDER BY id ASC;
+
