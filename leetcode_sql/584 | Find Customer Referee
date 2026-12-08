@@ -1,0 +1,82 @@
+LeetCode 584: Find Customer Referee
+Difficulty: Easy
+Date: 08 Dec 2026
+
+Table: Customer
+id (int), name (varchar), referee_id (int)
+
+Task: Find customers who were not referred by
+customer ID 2, including customers without referrals.
+
+
+==================== REAL-TIME EXAMPLE: Job Referral ====================
+
+Story: An IT company accepts job applications through
+its official website and employee referrals.
+
+HR wants to select candidates who were not referred
+by employee ID 2, including candidates who applied directly.
+
+NULL represents candidates without a referral.
+
+
+==================== CREATE TABLE ====================
+
+CREATE TABLE Customer (
+    id INT PRIMARY KEY,
+    name VARCHAR(50),
+    referee_id INT
+);
+
+
+==================== INSERT VALUES ====================
+
+INSERT INTO Customer VALUES
+(1, 'Will', NULL),
+(2, 'Jane', NULL),
+(3, 'Alex', 2),
+(4, 'Bill', NULL),
+(5, 'Zack', 1),
+(6, 'Mark', 2);
+
+
+==================== LEETCODE SOLUTION ====================
+
+SELECT name
+FROM Customer
+WHERE referee_id != 2
+OR referee_id IS NULL;
+
+
+==================== OUTPUT ====================
+
+name
+Will
+Jane
+Bill
+Zack
+
+
+==================== EXECUTION FLOW ====================
+
+Will : NULL -> Selected
+Jane : NULL -> Selected
+Alex : 2    -> Rejected
+Bill : NULL -> Selected
+Zack : 1    -> Selected
+Mark : 2    -> Rejected
+
+
+==================== CONCEPTS LEARNED ====================
+
+WHERE   : Filters records.
+!=      : Not equal to.
+OR      : At least one condition must be true.
+IS NULL : Checks for missing values.
+
+Important:
+referee_id != 2 alone does not include NULL values.
+Therefore, we use OR referee_id IS NULL.
+
+Memory Trick:
+Different Referral OR No Referral = Selected.
