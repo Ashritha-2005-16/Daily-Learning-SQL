@@ -1,0 +1,330 @@
+SQL Module 4: Sorting and Limits
+Date: 10 Dec 2026
+
+Concepts: ORDER BY, ASC, DESC, LIMIT, OFFSET,
+DISTINCT, Computed Columns, CASE.
+
+
+==================== CREATE TABLE ====================
+
+CREATE TABLE employee_records (
+    id INT PRIMARY KEY,
+    name VARCHAR(50),
+    salary INT,
+    bonus INT,
+    department VARCHAR(50),
+    status VARCHAR(20)
+);
+
+
+==================== INSERT VALUES ====================
+
+INSERT INTO employee_records VALUES
+(1, 'Anu', 45000, 5000, 'HR', 'Active'),
+(2, 'Rahul', 70000, 3000, 'IT', 'Pending'),
+(3, 'Priya', 85000, 10000, 'IT', 'Active'),
+(4, 'Ravi', 35000, 2000, 'HR', 'Inactive'),
+(5, 'Ashritha', 60000, 8000, 'IT', 'Pending'),
+(6, 'Kiran', 50000, 4000, 'Finance', 'Active'),
+(7, 'Arjun', 85000, 6000, 'IT', 'Active'),
+(8, 'Neha', 40000, 3000, 'HR', 'Inactive'),
+(9, 'Pooja', 55000, 5000, 'Finance', 'Pending'),
+(10, 'Sai', 30000, 2000, 'HR', 'Active');
+
+
+==================== 1. SORT BY SALARY DESCENDING ====================
+
+Real-time example:
+HR displays employees from highest salary to lowest salary.
+
+SELECT name, salary
+FROM employee_records
+ORDER BY salary DESC, name ASC;
+
+Output:
+Arjun      | 85000
+Priya      | 85000
+Rahul      | 70000
+Ashritha   | 60000
+Pooja      | 55000
+Kiran      | 50000
+Anu        | 45000
+Neha       | 40000
+Ravi       | 35000
+Sai        | 30000
+
+Concept: DESC sorts values from highest to lowest.
+
+
+==================== 2. SORT BY NAME ====================
+
+Real-time example:
+Mobile contacts are displayed in alphabetical order.
+
+SELECT name
+FROM employee_records
+ORDER BY name ASC;
+
+Output:
+Anu
+Arjun
+Ashritha
+Kiran
+Neha
+Pooja
+Priya
+Rahul
+Ravi
+Sai
+
+Concept: ASC sorts values in ascending order.
+
+
+==================== 3. FIVE NEWEST ORDERS ====================
+
+Real-time example:
+Swiggy displays the latest five food orders.
+
+
+CREATE TABLE food_orders (
+    order_id INT PRIMARY KEY,
+    food VARCHAR(50),
+    order_date DATE
+);
+
+INSERT INTO food_orders VALUES
+(101, 'Biryani', '2026-12-01'),
+(102, 'Pizza', '2026-12-05'),
+(103, 'Burger', '2026-12-03'),
+(104, 'Dosa', '2026-12-10'),
+(105, 'Noodles', '2026-12-08'),
+(106, 'Idli', '2026-12-02'),
+(107, 'Fried Rice', '2026-12-09');
+
+
+SELECT *
+FROM food_orders
+ORDER BY order_date DESC
+LIMIT 5;
+
+Output:
+104 | Dosa       | 2026-12-10
+107 | Fried Rice | 2026-12-09
+105 | Noodles    | 2026-12-08
+102 | Pizza      | 2026-12-05
+103 | Burger     | 2026-12-03
+
+Concept: DESC displays newest orders first.
+LIMIT restricts the number of records.
+
+
+==================== 4. CHEAPEST THREE PRODUCTS ====================
+
+Real-time example:
+Flipkart displays the three lowest-priced products.
+
+
+CREATE TABLE shopping_products (
+    id INT PRIMARY KEY,
+    product VARCHAR(50),
+    price INT
+);
+
+INSERT INTO shopping_products VALUES
+(1, 'Clothes', 400),
+(2, 'Earphones', 300),
+(3, 'Charger', 700),
+(4, 'Phone Case', 200),
+(5, 'Smartwatch', 2000),
+(6, 'Keyboard', 900);
+
+
+SELECT product, price
+FROM shopping_products
+ORDER BY price ASC
+LIMIT 3;
+
+Output:
+Phone Case | 200
+Earphones  | 300
+Clothes    | 400
+
+Concept: ASC + LIMIT retrieves the cheapest products.
+
+
+==================== 5. SORT BY DEPARTMENT THEN SALARY ====================
+
+Real-time example:
+HR displays departments alphabetically and employees
+within each department from highest to lowest salary.
+
+SELECT name, department, salary
+FROM employee_records
+ORDER BY department ASC, salary DESC, name ASC;
+
+Output:
+Pooja      | Finance | 55000
+Kiran      | Finance | 50000
+Anu        | HR      | 45000
+Neha       | HR      | 40000
+Ravi       | HR      | 35000
+Sai        | HR      | 30000
+Arjun      | IT      | 85000
+Priya      | IT      | 85000
+Rahul      | IT      | 70000
+Ashritha   | IT      | 60000
+
+Concept: Multiple-column sorting.
+
+
+==================== 6. SECOND PAGE OF FIVE EMPLOYEES ====================
+
+Real-time example:
+Job portals display five records per page.
+Page 2 skips the first five records.
+
+SELECT id, name
+FROM employee_records
+ORDER BY id ASC
+LIMIT 5 OFFSET 5;
+
+Output:
+6  | Kiran
+7  | Arjun
+8  | Neha
+9  | Pooja
+10 | Sai
+
+Concept: Pagination using LIMIT and OFFSET.
+
+Formula:
+OFFSET = (Page Number - 1) * Page Size
+
+
+==================== 7. SECOND HIGHEST SALARY ====================
+
+Real-time example:
+HR wants to identify the second highest salary,
+ignoring duplicate salary amounts.
+
+SELECT DISTINCT salary
+FROM employee_records
+ORDER BY salary DESC
+LIMIT 1 OFFSET 1;
+
+Execution:
+Original salaries: 85000, 85000, 70000, 60000...
+After DISTINCT: 85000, 70000, 60000...
+After OFFSET 1: 70000, 60000...
+After LIMIT 1: 70000
+
+Output:
+70000
+
+Concept: DISTINCT removes duplicate salary values.
+
+
+==================== 8. ORDER BY COMPUTED COLUMN ====================
+
+Real-time example:
+A company ranks employees based on total earnings,
+including salary and bonus.
+
+SELECT name, salary, bonus,
+       salary + bonus AS total_earnings
+FROM employee_records
+ORDER BY total_earnings DESC;
+
+Output:
+name       | salary | bonus | total_earnings
+Priya      | 85000  | 10000 | 95000
+Arjun      | 85000  | 6000  | 91000
+Rahul      | 70000  | 3000  | 73000
+Ashritha   | 60000  | 8000  | 68000
+Pooja      | 55000  | 5000  | 60000
+Kiran      | 50000  | 4000  | 54000
+Anu        | 45000  | 5000  | 50000
+Neha       | 40000  | 3000  | 43000
+Ravi       | 35000  | 2000  | 37000
+Sai        | 30000  | 2000  | 32000
+
+Concept: Calculate a column, assign an alias and sort.
+
+
+==================== 9. NTH HIGHEST DISTINCT SALARY ====================
+
+Real-time example:
+An HR dashboard allows managers to identify
+any salary rank.
+
+Find the third highest distinct salary.
+
+SELECT DISTINCT salary
+FROM employee_records
+ORDER BY salary DESC
+LIMIT 1 OFFSET 2;
+
+Execution:
+Rank 1: 85000
+Rank 2: 70000
+Rank 3: 60000
+
+Output:
+60000
+
+Formula:
+OFFSET = N - 1
+LIMIT = 1
+
+Concept: DISTINCT + DESC + LIMIT + OFFSET.
+
+
+==================== 10. CUSTOM STATUS ORDER USING CASE ====================
+
+Real-time example:
+An HR dashboard displays employees according
+to custom status priorities.
+
+Active   = Priority 1
+Pending  = Priority 2
+Inactive = Priority 3
+Others   = Priority 4
+
+SELECT name, status
+FROM employee_records
+ORDER BY CASE
+    WHEN status = 'Active' THEN 1
+    WHEN status = 'Pending' THEN 2
+    WHEN status = 'Inactive' THEN 3
+    ELSE 4
+END ASC, name ASC;
+
+Output:
+Anu        | Active
+Arjun      | Active
+Kiran      | Active
+Priya      | Active
+Sai        | Active
+Ashritha   | Pending
+Pooja      | Pending
+Rahul      | Pending
+Neha       | Inactive
+Ravi       | Inactive
+
+Concept: CASE assigns custom sorting priorities.
+
+
+==================== CONCEPTS LEARNED ====================
+
+ORDER BY : Sorts records.
+ASC      : Ascending order.
+DESC     : Descending order.
+LIMIT    : Restricts the number of returned records.
+OFFSET   : Skips a specified number of records.
+DISTINCT : Removes duplicate results.
+AS       : Creates a column alias.
+CASE     : Defines custom conditional logic.
+
+
+
+
